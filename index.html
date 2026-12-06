@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunters Royal Hotel | Classic Heritage &amp; Sanctuary</title>
+
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display, Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Classic Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navyDeep: '#0B1628',
+                        navyClassic: '#10213A',
+                        navyElevated: '#162A48',
+                        ivory: '#FAF8F5',
+                        parchment: '#F2EFE9',
+                        stoneBorder: '#D8D1C5',
+                        mutedGold: '#B89B5E',
+                        antiqueGold: '#9E8247',
+                        goldSoft: '#D5BE8B',
+                        inkDark: '#121B29',
+                        inkMuted: '#5C6675',
+                        inkLightMuted: '#B8C2D1',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+                        display: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Classic Heritage Styles -->
+    <style>
+        /* Classic Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1628;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #243A59;
+            border-radius: 2px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B89B5E;
+        }
+
+        /* Dignified Image Zoom on Hover */
+        .heritage-img-wrap {
+            overflow: hidden;
+        }
+        .heritage-img-wrap img {
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .heritage-img-wrap img {
+            transform: scale(1.035);
+        }
+
+        /* Subtle Fade In */
+        .dignified-fade {
+            animation: dignifiedFade 0.4s ease-out forwards;
+        }
+        @keyframes dignifiedFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Calendar Icon Styling on Dark Surface */
+        .navy-date::-webkit-calendar-picker-indicator {
+            filter: invert(0.84) sepia(0.22) saturate(1.4) hue-rotate(5deg);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-ivory text-inkDark font-sans antialiased selection:bg-navyDeep selection:text-ivory overflow-x-hidden">
+
+    <!-- ==================== 1. CLASSIC HEADER NAVIGATION ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-navyDeep/95 backdrop-blur-sm border-b border-mutedGold/30 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 lg:h-24">
+
+                <!-- Brand Crest & Wordmark -->
+                <a href="#" class="flex items-center space-x-3.5 group">
+                    <div class="w-10 h-10 border border-mutedGold/70 flex items-center justify-center bg-navyClassic text-mutedGold group-hover:border-goldSoft transition-colors">
+                        <i class="fa-solid fa-crown text-sm"></i>
+                    </div>
+                    <div>
+                        <span class="block font-display text-lg sm:text-xl tracking-[0.12em] text-ivory font-semibold uppercase">Hunters Royal</span>
+                        <span class="block text-[10px] tracking-[0.28em] text-goldSoft uppercase mt-0.5">Est. 1884 • Heritage Hotel</span>
+                    </div>
+                </a>
+
+                <!-- Primary Navigation -->
+                <nav class="hidden md:flex items-center space-x-8 text-xs tracking-[0.18em] uppercase font-medium">
+                    <a href="#suites" class="text-ivory/85 hover:text-goldSoft transition-colors py-2">Suites</a>
+                    <a href="#dining" class="text-ivory/85 hover:text-goldSoft transition-colors py-2">Dining</a>
+                    <a href="#wellness" class="text-ivory/85 hover:text-goldSoft transition-colors py-2">Wellness</a>
+                    <a href="#experiences" class="text-ivory/85 hover:text-goldSoft transition-colors py-2">Experiences</a>
+                    <a href="#contact" class="text-ivory/85 hover:text-goldSoft transition-colors py-2">Contact</a>
+                </nav>
+
+                <!-- Reserve CTA & Mobile Trigger -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="openBookingModal('Royal Sovereign King Suite', 14500)" class="hidden sm:inline-flex items-center px-6 py-2.5 bg-mutedGold text-navyDeep font-semibold text-xs tracking-[0.18em] uppercase border border-mutedGold hover:bg-goldSoft transition-colors">
+                        Reserve Stay
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 border border-mutedGold/40 text-goldSoft hover:bg-navyClassic transition-colors">
+                        <i class="fa-solid fa-bars text-base" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navyDeep border-t border-mutedGold/25 px-6 py-6 space-y-3">
+            <a href="#suites" onclick="closeMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-goldSoft py-2.5 border-b border-ivory/10">Suites &amp; Rooms</a>
+            <a href="#dining" onclick="closeMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-goldSoft py-2.5 border-b border-ivory/10">Fine Dining</a>
+            <a href="#wellness" onclick="closeMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-goldSoft py-2.5 border-b border-ivory/10">Spa &amp; Infinity Pool</a>
+            <a href="#experiences" onclick="closeMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-goldSoft py-2.5 border-b border-ivory/10">Concierge Experiences</a>
+            <a href="#contact" onclick="closeMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-goldSoft py-2.5">Contact &amp; FAQ</a>
+            <button onclick="closeMobileMenu(); openBookingModal('Royal Sovereign King Suite', 14500)" class="w-full py-3 bg-mutedGold text-navyDeep font-semibold text-xs tracking-[0.18em] uppercase mt-3">
+                Reserve Your Stay
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO EXTERIOR & AVAILABILITY BAR ==================== -->
+    <section class="relative min-h-screen flex flex-col justify-between pt-24 lg:pt-28 bg-navyDeep text-ivory">
+        <!-- Dusk / Twilight Architectural Hotel Exterior -->
+        <div class="absolute inset-0 z-0">
+            <img
+                src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2070&q=85"
+                alt="Dusk twilight architectural view of Hunters Royal Hotel classic stone facade and illuminated entrance"
+                class="w-full h-full object-cover object-center"
+                onerror="this.src='https://placehold.co/1920x1080/0B1628/D5BE8B?text=Hunters+Royal+Hotel+Twilight+Facade'"
+            >
+            <div class="absolute inset-0 bg-gradient-to-b from-navyDeep/80 via-navyDeep/55 to-navyDeep/95"></div>
+        </div>
+
+        <!-- Editorial Hero Copy -->
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 my-auto py-12 lg:py-16">
+            <div class="max-w-3xl border-l border-mutedGold/70 pl-6 sm:pl-9">
+                <p class="text-xs tracking-[0.28em] uppercase text-goldSoft font-medium mb-4">
+                    A Landmark of Classic Hospitality
+                </p>
+
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-normal text-ivory leading-[1.1] tracking-tight mb-6">
+                    Composed Elegance in Every <span class="italic font-serif text-goldSoft">Seasoned Detail</span>
+                </h1>
+
+                <p class="text-sm sm:text-base text-ivory/85 font-normal leading-relaxed max-w-2xl mb-8">
+                    Set behind classical limestone colonnades and quiet manicured lawns, Hunters Royal Hotel pairs traditional architecture, attentive butler care, and unhurried refinement for discerning guests.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#suites" class="px-7 py-3.5 bg-mutedGold text-navyDeep font-semibold text-xs tracking-[0.18em] uppercase hover:bg-goldSoft transition-colors">
+                        Explore Suites
+                    </a>
+                    <a href="#dining" class="px-7 py-3.5 border border-ivory/40 bg-navyDeep/60 text-ivory hover:border-goldSoft hover:text-goldSoft font-medium text-xs tracking-[0.18em] uppercase transition-colors">
+                        View Dining &amp; Menus
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Availability & Privilege Code Bar -->
+        <div class="relative z-10 bg-navyClassic/95 border-t border-mutedGold/35">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <form id="hero-booking-form" onsubmit="handleAvailabilityCheck(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+
+                    <!-- Check-In -->
+                    <div>
+                        <label for="checkin-date" class="block text-[11px] uppercase tracking-[0.2em] text-goldSoft font-medium mb-1.5">
+                            Check-In Date
+                        </label>
+                        <input type="date" id="checkin-date" required class="navy-date w-full bg-navyDeep border border-mutedGold/35 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-goldSoft transition-colors">
+                    </div>
+
+                    <!-- Check-Out -->
+                    <div>
+                        <label for="checkout-date" class="block text-[11px] uppercase tracking-[0.2em] text-goldSoft font-medium mb-1.5">
+                            Check-Out Date
+                        </label>
+                        <input type="date" id="checkout-date" required class="navy-date w-full bg-navyDeep border border-mutedGold/35 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-goldSoft transition-colors">
+                    </div>
+
+                    <!-- Guests -->
+                    <div>
+                        <label for="guest-count" class="block text-[11px] uppercase tracking-[0.2em] text-goldSoft font-medium mb-1.5">
+                            Guests
+                        </label>
+                        <select id="guest-count" class="w-full bg-navyDeep border border-mutedGold/35 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-goldSoft transition-colors">
+                            <option value="1 Adult">1 Adult</option>
+                            <option value="2 Adults" selected>2 Adults</option>
+                            <option value="2 Adults, 1 Child">2 Adults, 1 Child</option>
+                            <option value="2 Adults, 2 Children">2 Adults, 2 Children</option>
+                            <option value="Family Residence (4+ Guests)">Family Residence (4+ Guests)</option>
+                        </select>
+                    </div>
+
+                    <!-- Promo Code -->
+                    <div>
+                        <label for="promo-code" class="block text-[11px] uppercase tracking-[0.2em] text-goldSoft font-medium mb-1.5">
+                            Privilege Code
+                        </label>
+                        <input type="text" id="promo-code" placeholder="ROYAL15" class="w-full bg-navyDeep border border-mutedGold/35 px-3.5 py-2.5 text-sm text-ivory placeholder-inkLightMuted/60 focus:outline-none focus:border-goldSoft transition-colors uppercase">
+                    </div>
+
+                    <!-- Submit -->
+                    <div>
+                        <button type="submit" class="w-full py-3 px-5 bg-mutedGold text-navyDeep font-semibold text-xs uppercase tracking-[0.18em] hover:bg-goldSoft transition-colors flex items-center justify-center space-x-2">
+                            <span>Check Availability</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. ROOMS & SUITES COLLECTION ==================== -->
+    <section id="suites" class="py-24 lg:py-28 bg-ivory text-inkDark border-b border-stoneBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Section Heading & Category Filter Tabs -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between pb-8 mb-12 border-b border-stoneBorder gap-6">
+                <div>
+                    <p class="text-xs tracking-[0.25em] uppercase text-antiqueGold font-semibold mb-2">Accommodations</p>
+                    <h2 class="font-display text-3xl sm:text-5xl font-normal text-navyDeep">Rooms &amp; Royal Suites</h2>
+                </div>
+
+                <div class="flex flex-wrap gap-2" id="suite-filter-tabs">
+                    <button onclick="filterSuites('all', this)" class="suite-tab active px-4 py-2 text-xs uppercase tracking-[0.16em] font-semibold bg-navyDeep text-ivory border border-navyDeep transition-colors">
+                        All Suites
+                    </button>
+                    <button onclick="filterSuites('royal', this)" class="suite-tab px-4 py-2 text-xs uppercase tracking-[0.16em] font-medium bg-parchment text-inkDark border border-stoneBorder hover:border-antiqueGold transition-colors">
+                        Royal Suites
+                    </button>
+                    <button onclick="filterSuites('executive', this)" class="suite-tab px-4 py-2 text-xs uppercase tracking-[0.16em] font-medium bg-parchment text-inkDark border border-stoneBorder hover:border-antiqueGold transition-colors">
+                        Executive Rooms
+                    </button>
+                    <button onclick="filterSuites('penthouse', this)" class="suite-tab px-4 py-2 text-xs uppercase tracking-[0.16em] font-medium bg-parchment text-inkDark border border-stoneBorder hover:border-antiqueGold transition-colors">
+                        Penthouse
+                    </button>
+                </div>
+            </div>
+
+            <!-- Suites Grid -->
+            <div id="suites-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Populated via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. FINE DINING & MENUS ==================== -->
+    <section id="dining" class="py-24 lg:py-28 bg-parchment text-inkDark border-b border-stoneBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                <!-- Left: Candlelit Fine Dining Table Setting -->
+                <div class="lg:col-span-6">
+                    <div class="border border-stoneBorder bg-ivory p-3 sm:p-4 group">
+                        <div class="heritage-img-wrap aspect-[4/3] relative">
+                            <img
+                                src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1400&q=85"
+                                alt="Candlelit fine dining restaurant table setting with crystal stemware and crisp linen"
+                                class="w-full h-full object-cover"
+                                onerror="this.src='https://placehold.co/900x675/10213A/D5BE8B?text=The+Crown+Conservatory+Dining'"
+                            >
+                        </div>
+                        <div class="pt-4 pb-2 px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-stoneBorder mt-4">
+                            <div>
+                                <p class="font-display text-lg font-semibold text-navyDeep">The Crown Conservatory</p>
+                                <p class="font-serif italic text-sm text-inkMuted">Candlelit Evening Service &amp; Cellar Pairings</p>
+                            </div>
+                            <span class="text-[11px] uppercase tracking-[0.18em] text-antiqueGold font-semibold">
+                                Jacket Preferred
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Menu Tabs & Table Reservation -->
+                <div class="lg:col-span-6">
+                    <p class="text-xs tracking-[0.25em] uppercase text-antiqueGold font-semibold mb-2">Culinary Tradition</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-normal text-navyDeep mb-4">Fine Dining &amp; The Lounge</h2>
+                    <p class="text-sm sm:text-base text-inkMuted leading-relaxed mb-8">
+                        Seasonal market ingredients, classical French and heritage technique, and a cellar of estate vintages served in quiet, unhurried rooms.
+                    </p>
+
+                    <!-- Menu Tabs -->
+                    <div class="flex flex-wrap gap-2 border-b border-stoneBorder pb-4 mb-6">
+                        <button onclick="switchDiningMenu('breakfast', this)" class="dining-tab active px-4 py-2 text-xs uppercase tracking-[0.16em] font-semibold bg-navyDeep text-ivory border border-navyDeep transition-colors">
+                            Breakfast
+                        </button>
+                        <button onclick="switchDiningMenu('tasting', this)" class="dining-tab px-4 py-2 text-xs uppercase tracking-[0.16em] font-medium bg-ivory text-inkDark border border-stoneBorder hover:border-antiqueGold transition-colors">
+                            Tasting Menu
+                        </button>
+                        <button onclick="switchDiningMenu('cocktails', this)" class="dining-tab px-4 py-2 text-xs uppercase tracking-[0.16em] font-medium bg-ivory text-inkDark border border-stoneBorder hover:border-antiqueGold transition-colors">
+                            Craft Cocktails
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Menu List -->
+                    <div id="dining-menu-container" class="space-y-4 mb-8 min-h-[250px]">
+                        <!-- Populated via JavaScript -->
+                    </div>
+
+                    <!-- Table Reservation CTA -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-stoneBorder">
+                        <button onclick="openTableModal()" class="px-7 py-3.5 bg-navyDeep text-ivory font-semibold text-xs uppercase tracking-[0.18em] border border-navyDeep hover:bg-navyClassic transition-colors">
+                            Reserve a Table
+                        </button>
+                        <span class="text-xs text-inkMuted">
+                            <i class="fa-regular fa-clock text-antiqueGold mr-1.5"></i> Daily: 07:00 AM – 11:00 PM
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. WELLNESS, POOL & CONCIERGE EXPERIENCES ==================== -->
+    <section id="wellness" class="py-24 lg:py-28 bg-navyDeep text-ivory border-b border-mutedGold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Section Heading -->
+            <div class="max-w-3xl mb-14">
+                <p class="text-xs tracking-[0.25em] uppercase text-goldSoft font-semibold mb-2">Rest &amp; Pursuit</p>
+                <h2 class="font-display text-3xl sm:text-5xl font-normal text-ivory mb-4">Infinity Pool, Spa &amp; Concierge</h2>
+                <p class="text-sm sm:text-base text-inkLightMuted leading-relaxed">
+                    Unwind beside calm waters framed by mature trees, restore balance in private thermal suites, or let our Chief Concierge arrange tailored outings across the region.
+                </p>
+            </div>
+
+            <!-- Pool & Spa Feature Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+                <!-- Tranquil Infinity / Lap Pool -->
+                <article class="bg-navyClassic border border-mutedGold/30 group flex flex-col justify-between">
+                    <div>
+                        <div class="heritage-img-wrap aspect-[16/10] relative border-b border-mutedGold/25">
+                            <img
+                                src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1400&q=85"
+                                alt="Tranquil infinity swimming pool surrounded by calm water reflections and greenery"
+                                class="w-full h-full object-cover"
+                                onerror="this.src='https://placehold.co/900x560/10213A/D5BE8B?text=The+South+Terrace+Infinity+Pool'"
+                            >
+                        </div>
+                        <div class="p-6 sm:p-8">
+                            <p class="text-[11px] uppercase tracking-[0.22em] text-goldSoft font-medium mb-2">Heated Mineral Water</p>
+                            <h3 class="font-display text-2xl font-normal text-ivory mb-3">The South Terrace Infinity Pool</h3>
+                            <p class="text-sm text-inkLightMuted leading-relaxed">
+                                Designed for quiet morning laps and unhurried afternoon repose, edged in honed travertine stone with reserved daybeds and attentive poolside service.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-8 py-4 border-t border-mutedGold/20 flex items-center justify-between">
+                        <span class="text-xs text-inkLightMuted">06:30 AM – 09:00 PM</span>
+                        <button onclick="openExperienceModal('South Terrace Poolside Daybed', 'Reserved stone daybed and chilled seasonal refreshment service beside the South Terrace Infinity Pool.')" class="text-xs uppercase tracking-[0.18em] font-semibold text-goldSoft hover:text-ivory transition-colors">
+                            Reserve Daybed →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Classical Spa & Thermal Suites -->
+                <article class="bg-navyClassic border border-mutedGold/30 group flex flex-col justify-between">
+                    <div>
+                        <div class="heritage-img-wrap aspect-[16/10] relative border-b border-mutedGold/25">
+                            <img
+                                src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1400&q=85"
+                                alt="Calm classical spa treatment suite with warm lighting and therapeutic massage table"
+                                class="w-full h-full object-cover"
+                                onerror="this.src='https://placehold.co/900x560/10213A/D5BE8B?text=The+Royal+Thermal+Spa'"
+                            >
+                        </div>
+                        <div class="p-6 sm:p-8">
+                            <p class="text-[11px] uppercase tracking-[0.22em] text-goldSoft font-medium mb-2">Therapeutic &amp; Botanical Care</p>
+                            <h3 class="font-display text-2xl font-normal text-ivory mb-3">The Royal Spa &amp; Steam Sanctuary</h3>
+                            <p class="text-sm text-inkLightMuted leading-relaxed">
+                                Quiet treatment rooms, warm eucalyptus steam, and restorative bodywork tailored to ease travel fatigue with unhurried precision.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-8 py-4 border-t border-mutedGold/20 flex items-center justify-between">
+                        <span class="text-xs text-inkLightMuted">08:00 AM – 09:00 PM</span>
+                        <button onclick="openExperienceModal('Royal Restorative Spa Treatment', '90-minute bespoke therapeutic massage and steam suite access in The Royal Spa.')" class="text-xs uppercase tracking-[0.18em] font-semibold text-goldSoft hover:text-ivory transition-colors">
+                            Request Treatment →
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Concierge Experiences -->
+            <div id="experiences" class="pt-4">
+                <div class="flex items-center justify-between pb-6 mb-8 border-b border-mutedGold/25">
+                    <h3 class="font-display text-2xl sm:text-3xl font-normal text-ivory">Concierge Experiences</h3>
+                    <span class="hidden sm:inline text-xs uppercase tracking-[0.2em] text-goldSoft">Tailored Arrangements</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-navyClassic border border-mutedGold/25 p-6 sm:p-7 flex flex-col justify-between hover:border-mutedGold/60 transition-colors">
+                        <div>
+                            <i class="fa-solid fa-wine-glass text-goldSoft text-base mb-4"></i>
+                            <h4 class="font-display text-xl text-ivory mb-2">Private Cellar Tasting</h4>
+                            <p class="text-xs sm:text-sm text-inkLightMuted leading-relaxed mb-6">
+                                An intimate tasting led by our sommelier featuring library vintages from classic European estates accompanied by aged cheeses.
+                            </p>
+                        </div>
+                        <button onclick="openExperienceModal('Private Cellar Tasting', 'Sommelier-guided tasting of classic library vintages in the hotel wine cellar.')" class="text-left text-xs uppercase tracking-[0.18em] font-semibold text-goldSoft hover:text-ivory transition-colors">
+                            Request Arrangement →
+                        </button>
+                    </div>
+
+                    <div class="bg-navyClassic border border-mutedGold/25 p-6 sm:p-7 flex flex-col justify-between hover:border-mutedGold/60 transition-colors">
+                        <div>
+                            <i class="fa-solid fa-car-side text-goldSoft text-base mb-4"></i>
+                            <h4 class="font-display text-xl text-ivory mb-2">Chauffeur Heritage Drive</h4>
+                            <p class="text-xs sm:text-sm text-inkLightMuted leading-relaxed mb-6">
+                                Travel in quiet comfort with a dedicated chauffeur along scenic historic routes, complete with cultural notes and a packed lunch.
+                            </p>
+                        </div>
+                        <button onclick="openExperienceModal('Chauffeur Heritage Drive', 'Private chauffeur-driven excursion along historic scenic routes with bespoke itinerary.')" class="text-left text-xs uppercase tracking-[0.18em] font-semibold text-goldSoft hover:text-ivory transition-colors">
+                            Request Arrangement →
+                        </button>
+                    </div>
+
+                    <div class="bg-navyClassic border border-mutedGold/25 p-6 sm:p-7 flex flex-col justify-between hover:border-mutedGold/60 transition-colors">
+                        <div>
+                            <i class="fa-solid fa-helicopter text-goldSoft text-base mb-4"></i>
+                            <h4 class="font-display text-xl text-ivory mb-2">Private Aviation Transfer</h4>
+                            <p class="text-xs sm:text-sm text-inkLightMuted leading-relaxed mb-6">
+                                Seamless tarmac-to-suite transfers and private helicopter arrivals coordinated directly with your flight manifest.
+                            </p>
+                        </div>
+                        <button onclick="openExperienceModal('Private Aviation Transfer', 'Coordinated private aviation and tarmac-to-suite transfer arranged by our concierge desk.')" class="text-left text-xs uppercase tracking-[0.18em] font-semibold text-goldSoft hover:text-ivory transition-colors">
+                            Request Arrangement →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 6. GUEST TESTIMONIALS & FAQ ACCORDION ==================== -->
+    <section class="py-24 lg:py-28 bg-ivory text-inkDark border-b border-stoneBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                <!-- Testimonial Slider (6 Cols) -->
+                <div class="lg:col-span-6">
+                    <p class="text-xs tracking-[0.25em] uppercase text-antiqueGold font-semibold mb-2">Guest Ledger</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-normal text-navyDeep mb-8">Reflections From Guests</h2>
+
+                    <div class="bg-parchment border border-stoneBorder p-8 sm:p-10 min-h-[290px] flex flex-col justify-between">
+                        <div>
+                            <div class="flex text-antiqueGold text-xs mb-5 space-x-1">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <blockquote id="testimonial-quote" class="font-serif italic text-xl sm:text-2xl text-navyDeep leading-relaxed mb-6 dignified-fade">
+                                "Everything at Hunters Royal feels measured and genuine—from the crisp morning linens to the quiet courtesy of the staff at supper."
+                            </blockquote>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-5 border-t border-stoneBorder">
+                            <div>
+                                <p id="testimonial-author" class="font-semibold text-sm text-navyDeep">Lady Eleanor Vance</p>
+                                <p id="testimonial-meta" class="text-xs text-inkMuted">Royal Sovereign King Suite • London</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="prevTestimonial()" aria-label="Previous Testimonial" class="w-10 h-10 border border-stoneBorder bg-ivory text-navyDeep hover:border-antiqueGold transition-colors flex items-center justify-center">
+                                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                                </button>
+                                <button onclick="nextTestimonial()" aria-label="Next Testimonial" class="w-10 h-10 border border-stoneBorder bg-ivory text-navyDeep hover:border-antiqueGold transition-colors flex items-center justify-center">
+                                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Accordion (6 Cols) -->
+                <div class="lg:col-span-6">
+                    <p class="text-xs tracking-[0.25em] uppercase text-antiqueGold font-semibold mb-2">Essential Details</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-normal text-navyDeep mb-8">Frequently Asked Questions</h2>
+
+                    <div class="divide-y divide-stoneBorder border-t border-b border-stoneBorder" id="faq-accordion">
+                        <!-- FAQ 1 -->
+                        <div>
+                            <button onclick="toggleFaq(this)" class="w-full py-4 text-left flex items-center justify-between text-sm sm:text-base font-medium text-navyDeep hover:text-antiqueGold transition-colors">
+                                <span>What are standard check-in and check-out times?</span>
+                                <i class="fa-solid fa-plus text-antiqueGold text-xs ml-4"></i>
+                            </button>
+                            <div class="faq-content hidden pb-4 text-xs sm:text-sm text-inkMuted leading-relaxed">
+                                Check-in is at 3:00 PM and check-out is at 12:00 PM. Royal Suite and Penthouse reservations include flexible arrival and late departure subject to availability.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div>
+                            <button onclick="toggleFaq(this)" class="w-full py-4 text-left flex items-center justify-between text-sm sm:text-base font-medium text-navyDeep hover:text-antiqueGold transition-colors">
+                                <span>Do you arrange private airport and station transfers?</span>
+                                <i class="fa-solid fa-plus text-antiqueGold text-xs ml-4"></i>
+                            </button>
+                            <div class="faq-content hidden pb-4 text-xs sm:text-sm text-inkMuted leading-relaxed">
+                                Yes. Chauffeur transfers are complimentary with Royal Suite and Penthouse stays, and can be arranged for any room category through our concierge desk.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div>
+                            <button onclick="toggleFaq(this)" class="w-full py-4 text-left flex items-center justify-between text-sm sm:text-base font-medium text-navyDeep hover:text-antiqueGold transition-colors">
+                                <span>Is pool and spa access included for overnight guests?</span>
+                                <i class="fa-solid fa-plus text-antiqueGold text-xs ml-4"></i>
+                            </button>
+                            <div class="faq-content hidden pb-4 text-xs sm:text-sm text-inkMuted leading-relaxed">
+                                Overnight guests enjoy complimentary access to The South Terrace Infinity Pool and thermal steam facilities; individual spa treatments may be reserved in advance.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 4 -->
+                        <div>
+                            <button onclick="toggleFaq(this)" class="w-full py-4 text-left flex items-center justify-between text-sm sm:text-base font-medium text-navyDeep hover:text-antiqueGold transition-colors">
+                                <span>Can dietary requests be accommodated in the dining room?</span>
+                                <i class="fa-solid fa-plus text-antiqueGold text-xs ml-4"></i>
+                            </button>
+                            <div class="faq-content hidden pb-4 text-xs sm:text-sm text-inkMuted leading-relaxed">
+                                Yes. Our kitchen gladly prepares vegetarian, vegan, gluten-free, and allergen-conscious dishes when noted prior to seating.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FOOTER & NEWSLETTER ==================== -->
+    <footer id="contact" class="bg-navyDeep text-ivory pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-14 border-b border-mutedGold/25">
+
+                <!-- Address & Contact -->
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-9 h-9 border border-mutedGold/60 flex items-center justify-center bg-navyClassic text-goldSoft">
+                            <i class="fa-solid fa-crown text-xs"></i>
+                        </div>
+                        <span class="font-display text-lg tracking-[0.14em] uppercase font-semibold">Hunters Royal</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-inkLightMuted leading-relaxed">
+                        1884 Sovereign Avenue<br>
+                        Heritage District
+                    </p>
+                    <div class="pt-1 space-y-1 text-xs text-ivory/90">
+                        <p><i class="fa-solid fa-phone text-goldSoft mr-2"></i> +1 (800) 555-0194</p>
+                        <p><i class="fa-solid fa-envelope text-goldSoft mr-2"></i> concierge@huntersroyalhotel.com</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.22em] text-goldSoft font-semibold mb-4">Hotel</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-inkLightMuted">
+                        <li><a href="#suites" class="hover:text-ivory transition-colors">Rooms &amp; Royal Suites</a></li>
+                        <li><a href="#dining" class="hover:text-ivory transition-colors">The Crown Conservatory</a></li>
+                        <li><a href="#wellness" class="hover:text-ivory transition-colors">Pool &amp; Thermal Spa</a></li>
+                        <li><a href="#experiences" class="hover:text-ivory transition-colors">Concierge Services</a></li>
+                    </ul>
+                </div>
+
+                <!-- Reservations -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.22em] text-goldSoft font-semibold mb-4">Reservations</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-inkLightMuted">
+                        <li><button onclick="openBookingModal('Royal Sovereign King Suite', 14500)" class="hover:text-ivory transition-colors">Book a Suite</button></li>
+                        <li><button onclick="openTableModal()" class="hover:text-ivory transition-colors">Reserve Dining Table</button></li>
+                        <li><a href="#faq-accordion" class="hover:text-ivory transition-colors">Arrival &amp; Policies</a></li>
+                        <li><a href="#contact" class="hover:text-ivory transition-colors">Contact Concierge</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Signup -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.22em] text-goldSoft font-semibold mb-4">Seasonal Dispatch</h4>
+                    <p class="text-xs text-inkLightMuted leading-relaxed mb-4">
+                        Receive seasonal menu releases, cellar notes, and direct booking privileges.
+                    </p>
+                    <form onsubmit="handleNewsletterSubmit(event)" class="space-y-2.5">
+                        <input type="email" id="newsletter-email" required placeholder="Email address" class="w-full bg-navyClassic border border-mutedGold/35 px-3.5 py-2.5 text-xs text-ivory placeholder-inkLightMuted/60 focus:outline-none focus:border-goldSoft">
+                        <button type="submit" class="w-full py-2.5 bg-mutedGold text-navyDeep font-semibold text-xs uppercase tracking-[0.18em] hover:bg-goldSoft transition-colors">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-inkLightMuted">
+                <p>© 2026 Hunters Royal Hotel. All Rights Reserved.</p>
+                <div class="flex space-x-5 text-sm">
+                    <a href="#" aria-label="Instagram" class="hover:text-goldSoft transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook" class="hover:text-goldSoft transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="LinkedIn" class="hover:text-goldSoft transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALS & TOAST NOTIFICATION ==================== -->
+
+    <!-- 1. Suite Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navyDeep/80 backdrop-blur-xs">
+        <div class="bg-ivory text-inkDark border border-stoneBorder max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative dignified-fade">
+            <button onclick="closeModal('booking-modal')" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 border border-stoneBorder bg-parchment text-inkDark hover:border-navyDeep flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+
+            <p class="text-[11px] uppercase tracking-[0.22em] text-antiqueGold font-semibold mb-1">Suite Reservation</p>
+            <h3 id="modal-suite-title" class="font-display text-2xl sm:text-3xl font-normal text-navyDeep mb-2">Royal Sovereign King Suite</h3>
+            <p class="text-xs sm:text-sm text-inkMuted mb-6">
+                Includes full breakfast, South Terrace Infinity Pool access, and complimentary cancellation up to 48 hours prior to arrival.
+            </p>
+
+            <form onsubmit="confirmSuiteReservation(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Full Name</label>
+                        <input type="text" id="res-guest-name" required placeholder="e.g. Arthur Pendelton" class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Email Address</label>
+                        <input type="email" id="res-guest-email" required placeholder="arthur@domain.com" class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Check-In</label>
+                        <input type="date" id="modal-checkin" required onchange="recalculateTotal()" class="w-full bg-parchment border border-stoneBorder px-3 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Check-Out</label>
+                        <input type="date" id="modal-checkout" required onchange="recalculateTotal()" class="w-full bg-parchment border border-stoneBorder px-3 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Nightly Rate</label>
+                        <div class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-navyDeep font-semibold">
+                            GH₵<span id="modal-nightly-rate">14,500</span> / night
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Special Requests (Optional)</label>
+                    <input type="text" id="res-notes" placeholder="Arrival time, transfer request, dietary notes..." class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                </div>
+
+                <div class="bg-parchment border border-stoneBorder p-4 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-inkMuted">Estimated Stay (<span id="modal-nights-count">2</span> Nights)</p>
+                        <p id="modal-promo-applied" class="text-xs text-antiqueGold font-medium hidden">Privilege code discount applied (15% off).</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="font-display text-2xl font-semibold text-navyDeep">GH₵<span id="modal-total-price">29,000</span></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 bg-navyDeep text-ivory font-semibold text-xs uppercase tracking-[0.18em] hover:bg-navyClassic transition-colors">
+                    Confirm Reservation
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Dining Table Reservation Modal -->
+    <div id="table-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navyDeep/80 backdrop-blur-xs">
+        <div class="bg-ivory text-inkDark border border-stoneBorder max-w-lg w-full p-6 sm:p-8 relative dignified-fade">
+            <button onclick="closeModal('table-modal')" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 border border-stoneBorder bg-parchment text-inkDark hover:border-navyDeep flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+
+            <p class="text-[11px] uppercase tracking-[0.22em] text-antiqueGold font-semibold mb-1">The Crown Conservatory</p>
+            <h3 class="font-display text-2xl sm:text-3xl font-normal text-navyDeep mb-4">Reserve a Dining Table</h3>
+
+            <form onsubmit="confirmTableReservation(event)" class="space-y-4">
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Guest Name</label>
+                    <input type="text" id="table-guest-name" required placeholder="Your full name" class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Date</label>
+                        <input type="date" id="table-date" required class="w-full bg-parchment border border-stoneBorder px-3 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Seating Time</label>
+                        <select id="table-time" class="w-full bg-parchment border border-stoneBorder px-3 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                            <option>07:00 PM (Evening Dining)</option>
+                            <option>08:00 PM (Evening Dining)</option>
+                            <option>09:00 PM (Late Seating)</option>
+                            <option>08:30 AM (Breakfast)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Party &amp; Table Preference</label>
+                    <select id="table-party" class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                        <option>2 Guests — Garden Window Table</option>
+                        <option>2 Guests — Main Dining Room</option>
+                        <option>4 Guests — Corner Banquette</option>
+                        <option>6 Guests — Private Dining Table</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-navyDeep text-ivory font-semibold text-xs uppercase tracking-[0.18em] hover:bg-navyClassic transition-colors">
+                    Confirm Table Booking
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Concierge Request Modal -->
+    <div id="experience-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navyDeep/80 backdrop-blur-xs">
+        <div class="bg-ivory text-inkDark border border-stoneBorder max-w-lg w-full p-6 sm:p-8 relative dignified-fade">
+            <button onclick="closeModal('experience-modal')" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 border border-stoneBorder bg-parchment text-inkDark hover:border-navyDeep flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+
+            <p class="text-[11px] uppercase tracking-[0.22em] text-antiqueGold font-semibold mb-1">Concierge Desk</p>
+            <h3 id="exp-modal-title" class="font-display text-2xl font-normal text-navyDeep mb-2">Experience Title</h3>
+            <p id="exp-modal-desc" class="text-xs sm:text-sm text-inkMuted mb-5">Experience details</p>
+
+            <form onsubmit="confirmExperienceRequest(event)" class="space-y-4">
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Guest Name or Suite</label>
+                    <input type="text" id="exp-guest-name" required placeholder="e.g. Clara Beaumont / Suite 304" class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Preferred Date</label>
+                    <input type="date" id="exp-date" required class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-navyDeep text-ivory font-semibold text-xs uppercase tracking-[0.18em] hover:bg-navyClassic transition-colors">
+                    Submit Concierge Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Non-Blocking Toast Notification -->
+    <div id="luxury-toast" class="fixed bottom-6 right-6 z-50 hidden max-w-md bg-navyDeep text-ivory border border-mutedGold p-5 dignified-fade">
+        <div class="flex items-start space-x-3.5">
+            <div class="w-8 h-8 border border-mutedGold/70 flex items-center justify-center text-goldSoft shrink-0 mt-0.5">
+                <i class="fa-solid fa-check text-xs"></i>
+            </div>
+            <div class="flex-1">
+                <h4 id="toast-title" class="font-display text-base font-semibold text-ivory">Confirmation</h4>
+                <p id="toast-message" class="text-xs text-inkLightMuted mt-1 leading-relaxed">Your request has been noted.</p>
+            </div>
+            <button onclick="hideToast()" aria-label="Dismiss Notification" class="text-inkLightMuted hover:text-ivory">
+                <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        /**
+         * Suites & Rooms Dataset
+         * Verified high-resolution photographs of spacious luxury bedrooms with warm wood and crisp linens.
+         */
+        const suitesData = [
+            {
+                id: 'sovereign-royal',
+                category: 'royal',
+                badge: 'Royal Suite',
+                name: 'Royal Sovereign King Suite',
+                size: '1,250 sq ft',
+                view: 'Garden & Colonnade',
+                guests: 'Up to 3 Guests',
+                rate: 14500,
+                image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=85',
+                alt: 'Spacious luxury king suite bedroom with warm wood paneling, crisp white linens, and classic lamps',
+                description: 'Generously proportioned corner suite with warm timber millwork, a king bed dressed in crisp cotton percale, separate sitting area, and marble bath.',
+                amenities: ['King Bed', 'Sitting Salon', 'Marble Bath', 'Butler Service']
+            },
+            {
+                id: 'emerald-garden-royal',
+                category: 'royal',
+                badge: 'Royal Suite',
+                name: 'Sovereign Courtyard Suite',
+                size: '1,100 sq ft',
+                view: 'Private Courtyard',
+                guests: 'Up to 2 Guests',
+                rate: 12800,
+                image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85',
+                alt: 'Spacious luxury suite bedroom with king bed, warm wood tones, crisp linens, and tall windows',
+                description: 'Quiet sanctuary overlooking the enclosed courtyard garden, offering a king bed, timber wardrobe joinery, reading chair, and deep soaking tub.',
+                amenities: ['King Bed', 'Courtyard View', 'Soaking Tub', 'Morning Coffee']
+            },
+            {
+                id: 'colonial-executive',
+                category: 'executive',
+                badge: 'Executive Room',
+                name: 'Heritage King Room',
+                size: '680 sq ft',
+                view: 'Sovereign Avenue',
+                guests: 'Up to 2 Guests',
+                rate: 7900,
+                image: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=85',
+                alt: 'Classic luxury hotel bedroom with crisp white linens, warm wood furniture, and tailored lighting',
+                description: 'Timeless guest room featuring crisp tailored linens, warm walnut furnishings, a dedicated writing table, and walk-in stone shower.',
+                amenities: ['King Bed', 'Writing Desk', 'Stone Shower', 'Complimentary Wi-Fi']
+            },
+            {
+                id: 'diplomat-executive',
+                category: 'executive',
+                badge: 'Executive Room',
+                name: 'Conservatory Deluxe King',
+                size: '740 sq ft',
+                view: 'South Terrace',
+                guests: 'Up to 2 Guests',
+                rate: 9200,
+                image: 'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=85',
+                alt: 'Refined luxury hotel bedroom with king bed, crisp linens, warm wood accents, and armchair',
+                description: 'Bright room with views toward the South Terrace, finished with warm wood accents, crisp bedding, and evening turndown care.',
+                amenities: ['King Bed', 'Terrace Outlook', 'Turndown Care', 'Minibar']
+            },
+            {
+                id: 'imperial-penthouse',
+                category: 'penthouse',
+                badge: 'Penthouse',
+                name: 'The Imperial Crown Penthouse',
+                size: '3,400 sq ft',
+                view: 'Estate & Skyline',
+                guests: 'Up to 6 Guests',
+                rate: 36500,
+                image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85',
+                alt: 'Expansive luxury penthouse bedroom suite with king bed, warm wood trim, and crisp white linens',
+                description: 'Our premier residence spanning the top floor with two king bedrooms, formal dining room, private study, and dedicated chauffeur transfer.',
+                amenities: ['Two King Bedrooms', 'Dining Room', 'Chauffeur Included', 'Private Study']
+            },
+            {
+                id: 'observatory-penthouse',
+                category: 'penthouse',
+                badge: 'Penthouse',
+                name: 'The Observatory Residence',
+                size: '2,600 sq ft',
+                view: 'Sunset Horizon',
+                guests: 'Up to 4 Guests',
+                rate: 28000,
+                image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=85',
+                alt: 'Spacious luxury hotel suite bedroom with king bed, crisp linens, and warm wood accents',
+                description: 'Two-level top-floor residence featuring a gracious king master suite, warm wood paneling, library lounge, and western sunset views.',
+                amenities: ['King Suite', 'Library Lounge', 'Sunset View', 'Butler Service']
+            }
+        ];
+
+        /**
+         * Dining Menus Dataset
+         * Each dish and cocktail includes a matching high-resolution photograph, alt text, and fallback handler.
+         */
+        const diningMenus = {
+            breakfast: [
+                {
+                    name: 'Poached Farm Eggs & Brioche',
+                    price: 'GH₵480',
+                    desc: 'Soft-poached farm eggs on toasted butter brioche with hollandaise, blistered cherry tomatoes, and fresh herbs.',
+                    image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Poached eggs on toasted brioche with garnish on a ceramic plate'
+                },
+                {
+                    name: 'Smoked Salmon & Toasted Rye',
+                    price: 'GH₵620',
+                    desc: 'Sliced smoked salmon served with toasted dark rye bread, capers, lemon wedges, and fresh dill.',
+                    image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Smoked salmon plated with toasted bread and fresh garnishes'
+                },
+                {
+                    name: 'Artisanal Pastries & Morning Coffee',
+                    price: 'GH₵350',
+                    desc: 'Flaky laminated pastries and butter croissants paired with freshly brewed estate coffee or tea.',
+                    image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Freshly baked croissants and morning pastries on a table'
+                }
+            ],
+            tasting: [
+                {
+                    name: 'Pan-Seared Scallops & Herb Garnish',
+                    price: 'GH₵650',
+                    desc: 'Golden seared sea scallops plated with delicate sauce and fresh micro-herbs.',
+                    image: 'https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Pan-seared scallops plated for fine dining service'
+                },
+                {
+                    name: 'Roasted Ribeye & Rosemary Jus',
+                    price: 'GH₵1,450',
+                    desc: 'Prime roasted ribeye steak carved to order with roasted aromatics, seasonal greens, and savory pan jus.',
+                    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Roasted ribeye steak with herbs and accompaniments on a dinner plate'
+                },
+                {
+                    name: 'Artisanal Berry & Cream Tart',
+                    price: 'GH₵390',
+                    desc: 'Crisp pastry tart filled with pastry cream and topped with ripe seasonal berries and mint.',
+                    image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Pastry tart topped with fresh berries and cream'
+                }
+            ],
+            cocktails: [
+                {
+                    name: '1884 Classic Old Fashioned',
+                    price: 'GH₵410',
+                    desc: 'Small-batch whiskey stirred with bitters and sugar, served over large ice with expressed citrus peel.',
+                    image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Classic whiskey cocktail in a rocks glass with citrus peel'
+                },
+                {
+                    name: 'Conservatory Citrus Cocktail',
+                    price: 'GH₵380',
+                    desc: 'Chilled botanical spirits shaken with bright citrus and served in a stemmed glass with garnish.',
+                    image: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Chilled citrus cocktail in a glass with garnish'
+                },
+                {
+                    name: 'Vintage Sparkling Aperitif',
+                    price: 'GH₵470',
+                    desc: 'Crisp sparkling wine poured into tall stemware for pre-dinner toasts in the lounge.',
+                    image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Sparkling aperitif served in stemmed glassware'
+                }
+            ]
+        };
+
+        /**
+         * Testimonials Dataset
+         */
+        const testimonialsData = [
+            {
+                quote: '"Everything at Hunters Royal feels measured and genuine—from the crisp morning linens to the quiet courtesy of the staff at supper."',
+                author: 'Lady Eleanor Vance',
+                meta: 'Royal Sovereign King Suite • London'
+            },
+            {
+                quote: '"The South Terrace Infinity Pool at dusk is remarkably calm, and the dining room pairings are handled with quiet authority."',
+                author: 'Arthur & Claire Pendelton',
+                meta: 'The Imperial Crown Penthouse • Edinburgh'
+            },
+            {
+                quote: '"Our concierge arranged a private cellar tasting and seamless chauffeur transfer without a single misstep."',
+                author: 'Henrik Lindqvist',
+                meta: 'Heritage King Room • Stockholm'
+            }
+        ];
+
+        let currentTestimonialIndex = 0;
+        let currentNightlyRate = 14500;
+        let hasPromoDiscount = false;
+        let toastTimeoutId = null;
+
+        /**
+         * Renders room & suite cards into #suites-grid filtered by category.
+         */
+        function renderSuites(category = 'all') {
+            const grid = document.getElementById('suites-grid');
+            if (!grid) return;
+
+            const filtered = category === 'all'
+                ? suitesData
+                : suitesData.filter((suite) => suite.category === category);
+
+            grid.innerHTML = filtered.map((suite) => {
+                const amenitiesHtml = suite.amenities
+                    .map((item) => `<span class="text-[11px] uppercase tracking-[0.12em] px-2.5 py-1 bg-parchment border border-stoneBorder text-inkDark">${item}</span>`)
+                    .join('');
+
+                return `
+                    <article class="bg-ivory border border-stoneBorder flex flex-col justify-between group dignified-fade">
+                        <div>
+                            <div class="heritage-img-wrap aspect-[4/3] relative border-b border-stoneBorder">
+                                <img
+                                    src="${suite.image}"
+                                    alt="${suite.alt}"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://placehold.co/800x600/10213A/D5BE8B?text=${encodeURIComponent(suite.name)}'"
+                                >
+                                <span class="absolute top-3 left-3 bg-navyDeep/95 text-goldSoft border border-mutedGold/50 text-[10px] uppercase tracking-[0.2em] px-3 py-1 font-semibold">
+                                    ${suite.badge}
+                                </span>
+                            </div>
+
+                            <div class="p-6">
+                                <div class="flex items-baseline justify-between gap-3 mb-2">
+                                    <h3 class="font-display text-2xl font-normal text-navyDeep">${suite.name}</h3>
+                                    <span class="font-display text-xl font-semibold text-navyDeep shrink-0">GH₵${suite.rate.toLocaleString()}<span class="font-sans text-xs font-normal text-inkMuted">/night</span></span>
+                                </div>
+
+                                <p class="text-xs uppercase tracking-[0.14em] text-antiqueGold font-medium mb-3">
+                                    ${suite.size} • ${suite.view} • ${suite.guests}
+                                </p>
+
+                                <p class="text-sm text-inkMuted leading-relaxed mb-4">
+                                    ${suite.description}
+                                </p>
+
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${amenitiesHtml}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-6 py-4 bg-parchment border-t border-stoneBorder flex items-center justify-between">
+                            <span class="text-xs text-inkMuted">Direct Booking Guarantee</span>
+                            <button onclick="openBookingModal('${suite.name.replace(/'/g, "\\'")}', ${suite.rate})" class="px-4 py-2 bg-navyDeep text-ivory text-xs uppercase tracking-[0.16em] font-semibold hover:bg-navyClassic transition-colors">
+                                Reserve Suite
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Handles suite filter tab clicks and updates active styling.
+         */
+        function filterSuites(category, clickedButton) {
+            document.querySelectorAll('.suite-tab').forEach((btn) => {
+                btn.classList.remove('active', 'bg-navyDeep', 'text-ivory', 'border-navyDeep', 'font-semibold');
+                btn.classList.add('bg-parchment', 'text-inkDark', 'border-stoneBorder', 'font-medium');
+            });
+
+            if (clickedButton) {
+                clickedButton.classList.remove('bg-parchment', 'text-inkDark', 'border-stoneBorder', 'font-medium');
+                clickedButton.classList.add('active', 'bg-navyDeep', 'text-ivory', 'border-navyDeep', 'font-semibold');
+            }
+
+            renderSuites(category);
+        }
+
+        /**
+         * Switches between Breakfast, Tasting Menu, and Craft Cocktails with photos.
+         */
+        function switchDiningMenu(menuKey, clickedButton) {
+            const container = document.getElementById('dining-menu-container');
+            const items = diningMenus[menuKey];
+            if (!container || !items) return;
+
+            document.querySelectorAll('.dining-tab').forEach((btn) => {
+                btn.classList.remove('active', 'bg-navyDeep', 'text-ivory', 'border-navyDeep', 'font-semibold');
+                btn.classList.add('bg-ivory', 'text-inkDark', 'border-stoneBorder', 'font-medium');
+            });
+
+            if (clickedButton) {
+                clickedButton.classList.remove('bg-ivory', 'text-inkDark', 'border-stoneBorder', 'font-medium');
+                clickedButton.classList.add('active', 'bg-navyDeep', 'text-ivory', 'border-navyDeep', 'font-semibold');
+            }
+
+            container.innerHTML = items.map((item) => `
+                <div class="flex items-start gap-4 bg-ivory border border-stoneBorder p-3.5 dignified-fade">
+                    <img
+                        src="${item.image}"
+                        alt="${item.alt}"
+                        class="w-20 h-20 sm:w-24 sm:h-24 object-cover border border-stoneBorder shrink-0"
+                        onerror="this.src='https://placehold.co/160x160/10213A/D5BE8B?text=Dish'"
+                    >
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-baseline justify-between gap-2 mb-1">
+                            <h4 class="font-display text-lg font-semibold text-navyDeep">${item.name}</h4>
+                            <span class="font-display text-base font-semibold text-antiqueGold shrink-0">${item.price}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * Opens a modal element by ID.
+         */
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        /**
+         * Closes a modal element by ID.
+         */
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /**
+         * Opens the Suite Booking Modal with selected suite details and dates.
+         */
+        function openBookingModal(suiteName, rate) {
+            currentNightlyRate = Number(rate) || 14500;
+            const promoInput = document.getElementById('promo-code');
+            const codeValue = promoInput ? promoInput.value.trim().toUpperCase() : '';
+            hasPromoDiscount = codeValue === 'ROYAL15';
+
+            const titleEl = document.getElementById('modal-suite-title');
+            const rateEl = document.getElementById('modal-nightly-rate');
+            const checkinHero = document.getElementById('checkin-date');
+            const checkoutHero = document.getElementById('checkout-date');
+            const checkinModal = document.getElementById('modal-checkin');
+            const checkoutModal = document.getElementById('modal-checkout');
+
+            if (titleEl) titleEl.textContent = suiteName;
+            if (rateEl) rateEl.textContent = currentNightlyRate.toLocaleString();
+            if (checkinModal && checkinHero && checkinHero.value) checkinModal.value = checkinHero.value;
+            if (checkoutModal && checkoutHero && checkoutHero.value) checkoutModal.value = checkoutHero.value;
+
+            recalculateTotal();
+            openModal('booking-modal');
+        }
+
+        /**
+         * Calculates stay duration in nights and updates the estimated total.
+         */
+        function recalculateTotal() {
+            const checkinVal = document.getElementById('modal-checkin')?.value;
+            const checkoutVal = document.getElementById('modal-checkout')?.value;
+            const nightsEl = document.getElementById('modal-nights-count');
+            const totalEl = document.getElementById('modal-total-price');
+            const promoBadge = document.getElementById('modal-promo-applied');
+
+            let nights = 2;
+            if (checkinVal && checkoutVal) {
+                const start = new Date(checkinVal);
+                const end = new Date(checkoutVal);
+                const diffDays = Math.round((end - start) / (1000 * 60 * 60 * 24));
+                if (diffDays > 0) {
+                    nights = diffDays;
+                }
+            }
+
+            let subtotal = nights * currentNightlyRate;
+            if (hasPromoDiscount) {
+                subtotal = Math.round(subtotal * 0.85);
+            }
+
+            if (nightsEl) nightsEl.textContent = nights;
+            if (totalEl) totalEl.textContent = subtotal.toLocaleString();
+            if (promoBadge) {
+                promoBadge.classList.toggle('hidden', !hasPromoDiscount);
+            }
+        }
+
+        /**
+         * Handles the hero availability bar submission.
+         */
+        function handleAvailabilityCheck(event) {
+            event.preventDefault();
+            const checkin = document.getElementById('checkin-date')?.value;
+            const checkout = document.getElementById('checkout-date')?.value;
+            const guests = document.getElementById('guest-count')?.value || '2 Adults';
+            const promo = document.getElementById('promo-code')?.value.trim().toUpperCase();
+
+            if (checkin && checkout && new Date(checkout) <= new Date(checkin)) {
+                showToast('Date Selection', 'Please select a check-out date after your check-in date.');
+                return;
+            }
+
+            const promoMsg = promo === 'ROYAL15' ? ' Privilege code ROYAL15 (15% off) is ready.' : '';
+            showToast(
+                'Suites Available',
+                `Availability confirmed for ${guests} (${checkin || 'selected dates'} to ${checkout || 'departure'}).${promoMsg}`
+            );
+            openBookingModal('Royal Sovereign King Suite', 14500);
+        }
+
+        /**
+         * Confirms a suite reservation from the booking modal.
+         */
+        function confirmSuiteReservation(event) {
+            event.preventDefault();
+            const guestName = document.getElementById('res-guest-name')?.value.trim() || 'Guest';
+            const suiteTitle = document.getElementById('modal-suite-title')?.textContent || 'Suite';
+            const total = document.getElementById('modal-total-price')?.textContent || '';
+
+            closeModal('booking-modal');
+            showToast(
+                'Reservation Confirmed',
+                `Thank you, ${guestName}. Your request for ${suiteTitle} (est. GH₵${total}) has been registered.`
+            );
+        }
+
+        /**
+         * Opens the dining table booking modal.
+         */
+        function openTableModal() {
+            const tableDate = document.getElementById('table-date');
+            if (tableDate && !tableDate.value) {
+                const today = new Date();
+                tableDate.value = today.toISOString().split('T')[0];
+            }
+            openModal('table-modal');
+        }
+
+        /**
+         * Confirms a dining table booking.
+         */
+        function confirmTableReservation(event) {
+            event.preventDefault();
+            const guestName = document.getElementById('table-guest-name')?.value.trim() || 'Guest';
+            const timeSlot = document.getElementById('table-time')?.value || 'Evening Seating';
+
+            closeModal('table-modal');
+            showToast(
+                'Table Reserved',
+                `A table at The Crown Conservatory is held for ${guestName} (${timeSlot}).`
+            );
+        }
+
+        /**
+         * Opens the concierge experience request modal.
+         */
+        function openExperienceModal(title, description) {
+            const titleEl = document.getElementById('exp-modal-title');
+            const descEl = document.getElementById('exp-modal-desc');
+            const dateEl = document.getElementById('exp-date');
+
+            if (titleEl) titleEl.textContent = title;
+            if (descEl) descEl.textContent = description;
+            if (dateEl && !dateEl.value) {
+                dateEl.value = new Date().toISOString().split('T')[0];
+            }
+
+            openModal('experience-modal');
+        }
+
+        /**
+         * Confirms a concierge experience request.
+         */
+        function confirmExperienceRequest(event) {
+            event.preventDefault();
+            const guestName = document.getElementById('exp-guest-name')?.value.trim() || 'Guest';
+            const expTitle = document.getElementById('exp-modal-title')?.textContent || 'Experience';
+
+            closeModal('experience-modal');
+            showToast(
+                'Concierge Notified',
+                `Our Chief Concierge has received your request for ${expTitle} under ${guestName}.`
+            );
+        }
+
+        /**
+         * Updates the displayed guest testimonial.
+         */
+        function renderTestimonial() {
+            const item = testimonialsData[currentTestimonialIndex];
+            const quoteEl = document.getElementById('testimonial-quote');
+            const authorEl = document.getElementById('testimonial-author');
+            const metaEl = document.getElementById('testimonial-meta');
+
+            if (quoteEl) {
+                quoteEl.textContent = item.quote;
+                quoteEl.classList.remove('dignified-fade');
+                void quoteEl.offsetWidth;
+                quoteEl.classList.add('dignified-fade');
+            }
+            if (authorEl) authorEl.textContent = item.author;
+            if (metaEl) metaEl.textContent = item.meta;
+        }
+
+        function nextTestimonial() {
+            currentTestimonialIndex = (currentTestimonialIndex + 1) % testimonialsData.length;
+            renderTestimonial();
+        }
+
+        function prevTestimonial() {
+            currentTestimonialIndex = (currentTestimonialIndex - 1 + testimonialsData.length) % testimonialsData.length;
+            renderTestimonial();
+        }
+
+        /**
+         * Toggles an FAQ accordion item open or closed.
+         */
+        function toggleFaq(buttonEl) {
+            const parent = buttonEl.parentElement;
+            const content = parent?.querySelector('.faq-content');
+            const icon = buttonEl.querySelector('i');
+            if (!content) return;
+
+            const isHidden = content.classList.contains('hidden');
+            content.classList.toggle('hidden', !isHidden);
+            if (icon) {
+                icon.classList.toggle('fa-plus', !isHidden);
+                icon.classList.toggle('fa-minus', isHidden);
+            }
+        }
+
+        /**
+         * Handles newsletter form submission.
+         */
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            const email = emailInput?.value.trim() || '';
+            if (emailInput) emailInput.value = '';
+            showToast('Subscription Confirmed', `${email} has been added to our seasonal dispatch.`);
+        }
+
+        /**
+         * Mobile menu helpers.
+         */
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (menu) menu.classList.add('hidden');
+            if (icon) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (!menu) return;
+            const isOpening = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !isOpening);
+            if (icon) {
+                icon.classList.toggle('fa-bars', !isOpening);
+                icon.classList.toggle('fa-xmark', isOpening);
+            }
+        }
+
+        /**
+         * Displays a non-blocking notification banner.
+         */
+        function showToast(title, message) {
+            const toast = document.getElementById('luxury-toast');
+            const titleEl = document.getElementById('toast-title');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast) return;
+
+            if (titleEl) titleEl.textContent = title;
+            if (msgEl) msgEl.textContent = message;
+
+            toast.classList.remove('hidden');
+            if (toastTimeoutId) clearTimeout(toastTimeoutId);
+            toastTimeoutId = setTimeout(() => {
+                hideToast();
+            }, 5000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('luxury-toast');
+            if (toast) toast.classList.add('hidden');
+        }
+
+        /**
+         * Initializes default dates, initial menus/suites, and event listeners on DOM ready.
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            if (mobileBtn) {
+                mobileBtn.addEventListener('click', toggleMobileMenu);
+            }
+
+            const checkinInput = document.getElementById('checkin-date');
+            const checkoutInput = document.getElementById('checkout-date');
+            if (checkinInput && checkoutInput) {
+                const now = new Date();
+                const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+                const threeDaysLater = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000);
+
+                const formatDate = (d) => d.toISOString().split('T')[0];
+                checkinInput.value = formatDate(tomorrow);
+                checkoutInput.value = formatDate(threeDaysLater);
+            }
+
+            renderSuites('all');
+            switchDiningMenu('breakfast', document.querySelector('.dining-tab'));
+            renderTestimonial();
+        });
+    </script>
+</body>
+</html>
